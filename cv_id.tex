@@ -1,0 +1,204 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[indonesian]{babel}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{paracol}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{parskip}
+\usepackage[none]{hyphenat}
+\usepackage{inter}
+
+\renewcommand{\familydefault}{\sfdefault}
+
+\definecolor{textcolor}{HTML}{333333}
+\definecolor{headercolor}{HTML}{999999}
+\definecolor{linkcolor}{HTML}{0066CC}
+
+\color{textcolor}
+
+\hypersetup{
+	colorlinks=true,
+	linkcolor=linkcolor,
+	urlcolor=linkcolor,
+	pdfauthor={CV Mockup Indonesia},
+	pdftitle={CV Mockup Indonesia}
+}
+
+\titleformat{\section}
+	{\normalfont\footnotesize\bfseries\color{headercolor}\uppercase}
+	{}{0em}{}
+\titlespacing*{\section}{0pt}{1.2em}{0.55em}
+
+\newcommand{\cvname}[1]{\noindent{\LARGE\bfseries\color{black} #1}\par}
+\newcommand{\cvtitle}[1]{\noindent{\normalsize\color{headercolor} #1}\par\vspace{0.5em}}
+\newcommand{\cvsep}{\hspace{0.35em}\textcolor{headercolor}{\textperiodcentered}\hspace{0.35em}}
+
+\newcommand{\experienceitem}[4]{%
+	\noindent\textbf{#1}\cvsep\textit{#2}\\
+	\noindent{\small\color{headercolor}#3\cvsep#4}\par\vspace{0.7em}
+}
+
+\newcommand{\educationitem}[3]{%
+	\noindent\textbf{#1}\\
+	{\noindent\small\color{headercolor}#2\\}
+	{\noindent\small\color{headercolor}#3\par}\vspace{0.7em}
+}
+
+\newcommand{\projectitem}[4]{%
+	\noindent\textbf{#1}\cvsep\textit{#2}\\
+	\noindent{\small\color{headercolor}#3 - #4}\par\vspace{0.7em}
+}
+
+\newcommand{\orgitem}[2]{%
+	\noindent\textbf{#1}\cvsep\textit{#2}\par\vspace{0.7em}
+}
+
+\newcommand{\softitem}[2]{%
+	\noindent\textbf{#1}\\
+	{\noindent\small\color{headercolor}#2\par}\vspace{0.7em}
+}
+
+\newcommand{\contactline}[1]{\noindent #1\par\vspace{0.15em}}
+
+\pagestyle{empty}
+\setlist[itemize]{leftmargin=1em, itemsep=0pt, parsep=0pt, topsep=0pt}
+
+\newenvironment{cvitems}{%
+	\begin{itemize}[leftmargin=1.25em, itemsep=0.2em, topsep=0.3em]
+	\small\color{headercolor}
+}{%
+	\end{itemize}\vspace{0.2em}
+}
+
+\begin{document}
+
+\raggedright
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\emergencystretch=3em
+
+\columnratio{0.65}
+\setlength{\columnsep}{1.5em}
+
+\begin{paracol}{2}
+
+	\cvname{Alya Pranata}
+	\cvtitle{Software Engineer \cvsep Full-Stack dan AI Enthusiast}
+
+	\vspace{0.8em}
+
+	{\raggedright\noindent Software engineer dengan pengalaman membangun produk web dari tahap ide sampai deployment. Menguasai ekosistem JavaScript dan TypeScript dengan pemahaman backend service serta desain database. Tertarik membuat produk yang bermanfaat, meningkatkan reliabilitas sistem, dan mengintegrasikan fitur AI ke workflow nyata.\par}
+
+	\switchcolumn
+
+	\begin{flushright}
+		\contactline{Bandung, Indonesia}
+		\contactline{+62 812 3456 7890}
+		\contactline{\href{mailto:alya.pranata@example.com}{alya.pranata@example.com}}
+		\contactline{\href{https://alyapranata.dev}{alyapranata.dev}}
+		\contactline{\href{https://github.com/alyapranata}{github.com/alyapranata}}
+	\end{flushright}
+
+\end{paracol}
+
+\vspace{0.3em}
+\noindent\textcolor{headercolor}{\rule{\textwidth}{0.4pt}}
+\vspace{0.8em}
+
+%===================
+% PENGALAMAN DAN PENDIDIKAN
+%===================
+\begin{paracol}{2}
+
+	\section{Pengalaman}
+
+	\experienceitem
+	{Nusantara Digital Labs}
+	{Frontend Engineer Intern}
+	{Jakarta / Remote}
+	{02/2025 - 07/2025}
+
+	\begin{cvitems}
+		\item Membangun dashboard internal dengan React dan TypeScript sehingga waktu pelaporan manual berkurang 30\%.
+		\item Berkolaborasi dengan desainer dan backend engineer untuk merilis komponen UI reusable serta integrasi API.
+	\end{cvitems}
+
+	\experienceitem
+	{PT Data Sistem Integrasi}
+	{Software Engineer Intern}
+	{Bandung, Indonesia}
+	{08/2024 - 12/2024}
+
+	\begin{cvitems}
+		\item Mengembangkan endpoint RESTful menggunakan Node.js dan PostgreSQL untuk sistem inventori dan pemesanan.
+		\item Menulis test case dan mengoptimalkan query pada halaman dengan trafik tinggi.
+	\end{cvitems}
+
+	\switchcolumn
+
+	\section{Pendidikan}
+
+	\educationitem
+	{Institut Teknologi Bandung}
+	{S1 Teknik Komputer}
+	{2021 - Sekarang}
+
+	\educationitem
+	{Dicoding Indonesia}
+	{Learning Path Cloud dan Back-End Developer}
+	{2024}
+
+\end{paracol}
+
+\vspace{0.8em}
+
+%===================
+% PROYEK, ORGANISASI, PERANGKAT LUNAK
+%===================
+\begin{paracol}{2}
+
+	\section{Proyek}
+
+	\projectitem
+	{TaskFlow}
+	{Aplikasi Web Produktivitas}
+	{\href{https://taskflow-demo.vercel.app}{taskflow-demo.vercel.app}}
+	{2025}
+
+	\begin{cvitems}
+		\item Mengimplementasikan manajemen tugas gaya Kanban dengan pembaruan real-time dan akses berbasis peran.
+		\item Mengintegrasikan autentikasi dan activity log untuk workflow kolaborasi tim.
+	\end{cvitems}
+
+	\projectitem
+	{InsightHub}
+	{Asisten Pengetahuan AI}
+	{\href{https://insighthub-demo.vercel.app}{insighthub-demo.vercel.app}}
+	{2024}
+
+	\begin{cvitems}
+		\item Membangun semantic search dan document Q\&A menggunakan vector embedding serta integrasi LLM API.
+		\item Menambahkan response berbasis sitasi dan dashboard analitik untuk query pengguna.
+	\end{cvitems}
+
+	\section{Organisasi}
+
+	\orgitem{Google Developer Student Clubs ITB}{Core Team Member}
+	\orgitem{ITB Robotics Society}{Divisi Programming}
+
+	\switchcolumn
+
+	\section{Perangkat Lunak}
+
+	\softitem{Web}{React, Next.js, Node.js, TypeScript, Tailwind CSS}
+	\softitem{Data/AI}{PostgreSQL, MongoDB, Pinecone, OpenAI API}
+	\softitem{Tools}{Git, Linux, Docker, Vercel, Figma}
+
+\end{paracol}
+
+\end{document}
