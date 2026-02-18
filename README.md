@@ -19,10 +19,10 @@
 
 ## Quick Start
 
-1. Download this project as a ZIP file
+1. Download this project as a ZIP file (or use the [Overleaf ZIP](CV_Template_Overleaf.zip))
 2. Go to [Overleaf.com](https://www.overleaf.com) and select `New Project` > `Upload Project`
 3. Upload the ZIP file
-4. Set the compiler to **pdfLaTeX** (`Menu` → `Compiler` → `pdfLaTeX`) and click **Recompile**
+4. Set the compiler to **pdfLaTeX** (`Menu` > `Compiler` > `pdfLaTeX`) and click **Recompile**
 
 
 ## Preview
@@ -31,7 +31,7 @@
 
 You can see [PDF](cv_en.pdf)
 
-| Page. 1 |
+| Page 1 |
 |:---:|
 | [![English CV](cv_en.png)](cv_en.pdf) |
 
@@ -39,9 +39,21 @@ You can see [PDF](cv_en.pdf)
 
 You can see [PDF](cv_id.pdf)
 
-| Page. 1 |
+| Page 1 |
 |:---:|
 | [![Indonesian CV](cv_id.png)](cv_id.pdf) |
+
+
+## Sections
+
+The template is organized into paired two-column blocks:
+
+| Left column (65%) | Right column (35%) |
+|---|---|
+| **Header** — name, title, summary | Contact info |
+| **Experience** | **Education** |
+| **Projects** | **Software / Skills** |
+| **Organization** | **Awards** |
 
 
 ## How to Use
@@ -69,22 +81,43 @@ docker run --rm --user $(id -u):$(id -g) -i -w "/doc" -v "$PWD":/doc texlive/tex
 
 In either case, this should result in the creation of `cv_en.pdf`
 
-#### Editing Your CV
 
-Open `cv_en.tex` (English) or `cv_id.tex` (Indonesian) and update the following:
+## Editing Your CV
 
-1. **Name and title** — find `\cvname{...}` and `\cvtitle{...}` near the top of the document
-2. **Contact info** — edit the `\contactline{...}` entries (location, phone, email, website, GitHub)
-3. **Professional summary** — replace the paragraph text below `\cvtitle`
-4. **Experience** — edit or copy `\experienceitem{Company}{Role}{Location}{Dates}` blocks and their `\begin{cvitems}` bullet lists
-5. **Education** — edit `\educationitem{School}{Degree}{Year}` entries
-6. **Projects** — edit `\projectitem{Name}{Type}{Link}{Year}` entries
-7. **Organization** — edit `\orgitem{Name}{Role}` entries
-8. **Skills** — edit `\softitem{Category}{Tools}` entries
+Open `cv_en.tex` (English) or `cv_id.tex` (Indonesian). Each section is clearly marked with comment banners. Look for the `% --` markers and edit the data below them.
 
-Recompile after each change. On Overleaf, set the compiler to **pdfLaTeX** (`Menu` → `Compiler` → `pdfLaTeX`) and click **Recompile**.
+| What to change | Command | Arguments |
+|---|---|---|
+| Name and title | `\cvname{...}` / `\cvtitle{...}` | Your name / your headline |
+| Contact info | `\contactline{...}` | Location, phone, email, website, GitHub |
+| Professional summary | Plain paragraph | Free-form text below the header |
+| Experience | `\experienceitem{Company}{Role}{Location}{Dates}` | Followed by `\begin{cvitems}` bullets |
+| Education | `\educationitem{School}{Degree}{Year}` | |
+| Projects | `\projectitem{Name}{Type}{Link}{Year}` | Followed by `\begin{cvitems}` bullets |
+| Organization | `\orgitem{Name}{Role}{Location}{Dates}` | Followed by `\begin{cvitems}` bullets |
+| Awards | `\awarditem{Title}{Issuer}{Year}` | |
+| Skills | `\softitem{Category}{tool1, tool2, ...}` | |
+
+To add more entries, copy an existing block and edit the values. Each section has an `% Add more:` comment showing the pattern.
+
+Recompile after each change. On Overleaf, set the compiler to **pdfLaTeX** and click **Recompile**.
 
 > The template uses the [Inter](https://rsms.me/inter/) font when available and falls back to Helvetica automatically, so it stays compatible across environments.
+
+
+## File Structure
+
+```
+cv_en.tex               English CV template (edit this)
+cv_id.tex               Indonesian CV template (edit this)
+cv_en.pdf               Compiled English PDF
+cv_id.pdf               Compiled Indonesian PDF
+cv_en.png               Preview screenshot (English)
+cv_id.png               Preview screenshot (Indonesian)
+cv_template.cls         Reference class file (not used by templates)
+CV_Template_Overleaf.zip    Ready-to-upload ZIP for Overleaf
+Makefile                Build script (make all)
+```
 
 
 ## Credit
@@ -93,4 +126,4 @@ Recompile after each change. On Overleaf, set the compiler to **pdfLaTeX** (`Men
 
 [**Inter**](https://rsms.me/inter/) is a typeface carefully crafted and designed for computer screens, created by Rasmus Andersson. It features tall x-height to aid in readability of mixed-case and lower-case text.
 
-[**Awesome-CV**](https://github.com/posquit0/Awesome-CV) is a LaTeX template for CV/Résumé by posquit0. The reference class file (`cv_template.cls`) in this repository is based on Awesome-CV.
+[**Awesome-CV**](https://github.com/posquit0/Awesome-CV) is a LaTeX template for CV/Resume by posquit0. The reference class file (`cv_template.cls`) in this repository is based on Awesome-CV.

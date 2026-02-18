@@ -1,5 +1,11 @@
+% =============================================================================
+%  CV TEMPLATE — INDONESIAN
+%  Compile with: pdflatex cv_id.tex
+% =============================================================================
+
 \documentclass[a4paper,10pt]{article}
 
+% --- Packages ----------------------------------------------------------------
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[indonesian]{babel}
@@ -19,24 +25,50 @@
 
 \renewcommand{\familydefault}{\sfdefault}
 
-\definecolor{textcolor}{HTML}{333333}
-\definecolor{headercolor}{HTML}{999999}
-\definecolor{linkcolor}{HTML}{0066CC}
+% --- Warna -------------------------------------------------------------------
+% Ubah warna ini untuk menyesuaikan skema warna keseluruhan.
+\definecolor{textcolor}{HTML}{333333}   % teks utama
+\definecolor{headercolor}{HTML}{999999} % header section, metadata
+\definecolor{linkcolor}{HTML}{0066CC}   % hyperlink
 
 \color{textcolor}
 
+% --- Metadata PDF ------------------------------------------------------------
+% Perbarui dengan nama dan judul Anda.
 \hypersetup{
 	colorlinks=true,
 	linkcolor=linkcolor,
 	urlcolor=linkcolor,
-	pdfauthor={CV Mockup Indonesia},
-	pdftitle={CV Mockup Indonesia}
+	pdfauthor={Nama Anda},          % <-- nama Anda
+	pdftitle={Nama Anda - CV}       % <-- judul PDF
 }
 
+% --- Gaya heading section (tidak perlu diedit) -------------------------------
 \titleformat{\section}
 	{\normalfont\footnotesize\bfseries\color{headercolor}\uppercase}
 	{}{0em}{}
 \titlespacing*{\section}{0pt}{1.2em}{0.55em}
+
+% =============================================================================
+%  PERINTAH — referensi cepat untuk mengedit
+%
+%  \experienceitem{Perusahaan}{Posisi}{Lokasi}{Tanggal}
+%      diikuti \begin{cvitems} ... \end{cvitems}
+%
+%  \educationitem{Institusi}{Gelar/Program}{Tahun}
+%
+%  \projectitem{Nama}{Tipe/Subjudul}{Link}{Tahun}
+%      diikuti \begin{cvitems} ... \end{cvitems}
+%
+%  \orgitem{Organisasi}{Posisi}{Lokasi}{Tanggal}
+%      diikuti \begin{cvitems} ... \end{cvitems}
+%
+%  \awarditem{Judul Penghargaan}{Pemberi / Organisasi}{Tahun}
+%
+%  \softitem{Kategori}{Skill dipisahkan koma}
+%
+%  \contactline{Teks atau \href{url}{label}}
+% =============================================================================
 
 \newcommand{\cvname}[1]{\noindent{\LARGE\bfseries\color{black} #1}\par}
 \newcommand{\cvtitle}[1]{\noindent{\normalsize\color{headercolor} #1}\par\vspace{0.5em}}
@@ -58,8 +90,15 @@
 	\noindent{\small\color{headercolor}#3 - #4}\par\vspace{0.7em}
 }
 
-\newcommand{\orgitem}[2]{%
-	\noindent\textbf{#1}\cvsep\textit{#2}\par\vspace{0.7em}
+\newcommand{\orgitem}[4]{%
+	\noindent\textbf{#1}\cvsep\textit{#2}\\
+	\noindent{\small\color{headercolor}#3\cvsep#4}\par\vspace{0.7em}
+}
+
+\newcommand{\awarditem}[3]{%
+	\noindent\textbf{#1}\\
+	{\noindent\small\color{headercolor}#2\\}
+	{\noindent\small\color{headercolor}#3\par}\vspace{0.7em}
 }
 
 \newcommand{\softitem}[2]{%
@@ -79,7 +118,9 @@
 	\end{itemize}\vspace{0.2em}
 }
 
+% =============================================================================
 \begin{document}
+% =============================================================================
 
 \raggedright
 \hyphenpenalty=10000
@@ -89,17 +130,23 @@
 \columnratio{0.65}
 \setlength{\columnsep}{1.5em}
 
+% -----------------------------------------------------------------------------
+%  HEADER — nama, judul, ringkasan (kiri) | kontak (kanan)
+% -----------------------------------------------------------------------------
 \begin{paracol}{2}
 
+	% -- Nama & judul --
 	\cvname{Alya Pranata}
 	\cvtitle{Software Engineer \cvsep Full-Stack dan AI Enthusiast}
 
 	\vspace{0.8em}
 
+	% -- Ringkasan profesional --
 	{\raggedright\noindent Software engineer dengan pengalaman membangun produk web dari tahap ide sampai deployment. Menguasai ekosistem JavaScript dan TypeScript dengan pemahaman backend service serta desain database. Tertarik membuat produk yang bermanfaat, meningkatkan reliabilitas sistem, dan mengintegrasikan fitur AI ke workflow nyata.\par}
 
 	\switchcolumn
 
+	% -- Info kontak (rata kanan) --
 	\begin{flushright}
 		\contactline{Bandung, Indonesia}
 		\contactline{+62 812 3456 7890}
@@ -114,13 +161,14 @@
 \noindent\textcolor{headercolor}{\rule{\textwidth}{0.4pt}}
 \vspace{0.8em}
 
-%===================
-% PENGALAMAN DAN PENDIDIKAN
-%===================
+% -----------------------------------------------------------------------------
+%  PENGALAMAN (kiri) | PENDIDIKAN (kanan)
+% -----------------------------------------------------------------------------
 \begin{paracol}{2}
 
 	\section{Pengalaman}
 
+	% -- Pengalaman 1 --
 	\experienceitem
 	{Nusantara Digital Labs}
 	{Frontend Engineer Intern}
@@ -132,6 +180,7 @@
 		\item Berkolaborasi dengan desainer dan backend engineer untuk merilis komponen UI reusable serta integrasi API.
 	\end{cvitems}
 
+	% -- Pengalaman 2 --
 	\experienceitem
 	{PT Data Sistem Integrasi}
 	{Software Engineer Intern}
@@ -143,31 +192,38 @@
 		\item Menulis test case dan mengoptimalkan query pada halaman dengan trafik tinggi.
 	\end{cvitems}
 
+	% Tambah lagi: salin blok \experienceitem + \begin{cvitems}...\end{cvitems}
+
 	\switchcolumn
 
 	\section{Pendidikan}
 
+	% -- Pendidikan 1 --
 	\educationitem
 	{Institut Teknologi Bandung}
 	{S1 Teknik Komputer}
 	{2021 - Sekarang}
 
+	% -- Pendidikan 2 --
 	\educationitem
 	{Dicoding Indonesia}
 	{Learning Path Cloud dan Back-End Developer}
 	{2024}
 
+	% Tambah lagi: salin blok \educationitem
+
 \end{paracol}
 
 \vspace{0.8em}
 
-%===================
-% PROYEK, ORGANISASI, PERANGKAT LUNAK
-%===================
+% -----------------------------------------------------------------------------
+%  PROYEK (kiri) | PERANGKAT LUNAK / SKILL (kanan)
+% -----------------------------------------------------------------------------
 \begin{paracol}{2}
 
 	\section{Proyek}
 
+	% -- Proyek 1 --
 	\projectitem
 	{TaskFlow}
 	{Aplikasi Web Produktivitas}
@@ -179,6 +235,7 @@
 		\item Mengintegrasikan autentikasi dan activity log untuk workflow kolaborasi tim.
 	\end{cvitems}
 
+	% -- Proyek 2 --
 	\projectitem
 	{InsightHub}
 	{Asisten Pengetahuan AI}
@@ -190,10 +247,7 @@
 		\item Menambahkan response berbasis sitasi dan dashboard analitik untuk query pengguna.
 	\end{cvitems}
 
-	\section{Organisasi}
-
-	\orgitem{Google Developer Student Clubs ITB}{Core Team Member}
-	\orgitem{ITB Robotics Society}{Divisi Programming}
+	% Tambah lagi: salin blok \projectitem + \begin{cvitems}...\end{cvitems}
 
 	\switchcolumn
 
@@ -202,6 +256,69 @@
 	\softitem{Web}{React, Next.js, Node.js, TypeScript, Tailwind CSS}
 	\softitem{Data/AI}{PostgreSQL, MongoDB, Pinecone, OpenAI API}
 	\softitem{Tools}{Git, Linux, Docker, Vercel, Figma}
+
+	% Tambah lagi: \softitem{Kategori}{tool1, tool2, ...}
+
+\end{paracol}
+
+\vspace{0.8em}
+
+% -----------------------------------------------------------------------------
+%  ORGANISASI (kiri) | PENGHARGAAN (kanan)
+% -----------------------------------------------------------------------------
+\begin{paracol}{2}
+
+	\section{Organisasi}
+
+	% -- Organisasi 1 --
+	\orgitem
+	{Google Developer Student Clubs ITB}
+	{Core Team Member}
+	{Bandung, Indonesia}
+	{08/2022 - 07/2023}
+
+	\begin{cvitems}
+		\item Memfasilitasi sesi belajar Flutter dan Firebase untuk 150+ mahasiswa serta menyiapkan materi mingguan.
+		\item Mengoordinasikan hackathon kampus tahunan dengan 30 tim, termasuk outreach sponsor dan penugasan mentor.
+	\end{cvitems}
+
+	% -- Organisasi 2 --
+	\orgitem
+	{ITB Robotics Society}
+	{Divisi Programming}
+	{Bandung, Indonesia}
+	{03/2022 - Sekarang}
+
+	\begin{cvitems}
+		\item Mengembangkan modul kontrol dan telemetri berbasis Python untuk prototipe robot line-follower dan autonomous.
+		\item Mengelola workflow Git dan code review untuk tim programming beranggotakan 10 orang saat siklus kompetisi.
+	\end{cvitems}
+
+	% Tambah lagi: salin blok \orgitem + \begin{cvitems}...\end{cvitems}
+
+	\switchcolumn
+
+	\section{Penghargaan}
+
+	% -- Penghargaan 1 --
+	\awarditem
+	{Dean's List}
+	{Sekolah Teknik Elektro dan Informatika, ITB}
+	{2024}
+
+	% -- Penghargaan 2 --
+	\awarditem
+	{Juara 1, Innovation Hackathon}
+	{Institut Teknologi Bandung}
+	{2023}
+
+	% -- Penghargaan 3 --
+	\awarditem
+	{Google Cloud Study Jam}
+	{Distinguished Participant, Google Developer Student Clubs}
+	{2023}
+
+	% Tambah lagi: \awarditem{Judul}{Pemberi}{Tahun}
 
 \end{paracol}
 
