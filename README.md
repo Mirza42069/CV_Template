@@ -7,10 +7,10 @@
 </p>
 
 <div align="center">
-  <a href="cv_en.pdf">
+  <a href="examples/cv_en.pdf">
     <img alt="English CV" src="https://img.shields.io/badge/english-pdf-green.svg" />
   </a>
-  <a href="cv_id.pdf">
+  <a href="examples/cv_id.pdf">
     <img alt="Indonesian CV" src="https://img.shields.io/badge/indonesian-pdf-green.svg" />
   </a>
 </div>
@@ -29,19 +29,19 @@
 
 #### English
 
-You can see [PDF](cv_en.pdf)
+You can see [PDF](examples/cv_en.pdf)
 
 | Page 1 |
 |:---:|
-| [![English CV](cv_en.png)](cv_en.pdf) |
+| [![English CV](examples/cv_en.png)](examples/cv_en.pdf) |
 
 #### Indonesian
 
-You can see [PDF](cv_id.pdf)
+You can see [PDF](examples/cv_id.pdf)
 
 | Page 1 |
 |:---:|
-| [![Indonesian CV](cv_id.png)](cv_id.pdf) |
+| [![Indonesian CV](examples/cv_id.png)](examples/cv_id.pdf) |
 
 
 ## Sections
@@ -84,7 +84,7 @@ In either case, this should result in the creation of `cv_en.pdf`
 
 ## Editing Your CV
 
-Open `cv_en.tex` (English) or `cv_id.tex` (Indonesian). Each section is clearly marked with comment banners. Look for the `% --` markers and edit the data below them.
+Open `examples/cv_en.tex` (English) or `examples/cv_id.tex` (Indonesian). Each section is clearly marked with comment banners. Look for the `% --` markers and edit the data below them.
 
 | What to change | Command | Arguments |
 |---|---|---|
@@ -108,12 +108,13 @@ Recompile after each change. On Overleaf, set the compiler to **pdfLaTeX** and c
 ## File Structure
 
 ```
-cv_en.tex               English CV template (edit this)
-cv_id.tex               Indonesian CV template (edit this)
-cv_en.pdf               Compiled English PDF
-cv_id.pdf               Compiled Indonesian PDF
-cv_en.png               Preview screenshot (English)
-cv_id.png               Preview screenshot (Indonesian)
+examples/
+  cv_en.tex             English CV template (edit this)
+  cv_id.tex             Indonesian CV template (edit this)
+  cv_en.pdf             Compiled English PDF
+  cv_id.pdf             Compiled Indonesian PDF
+  cv_en.png             Preview screenshot (English)
+  cv_id.png             Preview screenshot (Indonesian)
 cv_template.cls         Reference class file (not used by templates)
 CV_Template_Overleaf.zip    Ready-to-upload ZIP for Overleaf
 Makefile                Build script (make all)
