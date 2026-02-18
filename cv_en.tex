@@ -11,7 +11,11 @@
 \usepackage{xcolor}
 \usepackage{parskip}
 \usepackage[none]{hyphenat}
-\usepackage{inter}
+\IfFileExists{inter.sty}{
+  \usepackage[sfdefault]{inter}
+}{
+  \usepackage[scaled=0.95]{helvet}
+}
 
 \renewcommand{\familydefault}{\sfdefault}
 

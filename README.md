@@ -1,78 +1,96 @@
-# CV Template
+<h1 align="center">
+  CV Template
+</h1>
 
-A clean, minimal CV/resume template built with LaTeX. Features a two-column layout using the Inter sans-serif font, designed for readability and professional appearance. Available in English and Indonesian.
+<p align="center">
+  Minimal two-column CV template in LaTeX — English and Indonesian
+</p>
+
+<div align="center">
+  <a href="cv_en.pdf">
+    <img alt="English CV" src="https://img.shields.io/badge/english-pdf-green.svg" />
+  </a>
+  <a href="cv_id.pdf">
+    <img alt="Indonesian CV" src="https://img.shields.io/badge/indonesian-pdf-green.svg" />
+  </a>
+</div>
+
+<br />
 
 ## Preview
 
-The template produces a single-page CV with:
+#### English
 
-- **Header** -- Name, title, and professional summary on the left; contact info (location, phone, email, website, GitHub) on the right
-- **Experience** -- Company, role, location, dates, and bullet-point achievements
-- **Education** -- Institution, degree, and year
-- **Projects** -- Project name, description, link, and key contributions
-- **Organization** -- Clubs, communities, and roles
-- **Software/Skills** -- Grouped by category (Web, Data/AI, Tools)
+You can see [PDF](cv_en.pdf)
 
-## Files
+| Page. 1 |
+|:---:|
+| [![English CV](cv_en.png)](cv_en.pdf) |
 
-| File | Description |
-|------|-------------|
-| `cv_en.tex` | CV template -- English |
-| `cv_id.tex` | CV template -- Indonesian |
-| `cv_template.cls` | Awesome-CV LaTeX class (reference, not used by the templates) |
-| `Makefile` | Build helper for local compilation |
-| `.gitignore` | Ignores LaTeX auxiliary files |
+#### Indonesian
+
+You can see [PDF](cv_id.pdf)
+
+| Page. 1 |
+|:---:|
+| [![Indonesian CV](cv_id.png)](cv_id.pdf) |
+
+
+## Quick Start
+
+* [**Edit English CV on OverLeaf.com**](https://www.overleaf.com/docs?snip_uri=https://github.com/YOUR_USERNAME/CV_Template/archive/refs/heads/main.zip)
+* [**Edit Indonesian CV on OverLeaf.com**](https://www.overleaf.com/docs?snip_uri=https://github.com/YOUR_USERNAME/CV_Template/archive/refs/heads/main.zip)
+
+**_Note:_ Replace `YOUR_USERNAME` in the links above with your GitHub username after pushing this repo. Alternatively, download the ZIP and upload it to Overleaf manually (`New Project` > `Upload Project`).**
+
 
 ## How to Use
 
-### On Overleaf (Recommended)
+#### Requirements
 
-1. Download or clone this repository as a `.zip`
-2. Go to [Overleaf](https://www.overleaf.com) and click **New Project > Upload Project**
-3. Upload the `.zip` file
-4. Open `cv_en.tex` or `cv_id.tex`
-5. Make sure the compiler is set to **pdfLaTeX** (Menu > Compiler > pdfLaTeX)
-6. Click **Recompile**
+A full TeX distribution is assumed. [Various distributions for different operating systems (Windows, Mac, \*nix) are available](http://tex.stackexchange.com/q/55437) but TeX Live is recommended.
+You can [install TeX from upstream](https://tex.stackexchange.com/q/1092) (recommended; most up-to-date) or use `sudo apt-get install texlive-full` if you really want that.
 
-> The template uses the `inter` font package which is included in Overleaf's TeX Live distribution. No extra font installation needed.
+If you don't want to install the dependencies on your system, this can also be obtained via [Docker](https://docker.com).
 
-### Local Compilation
+#### Usage
 
-Requires a TeX distribution with pdfLaTeX (e.g. TeX Live, MiKTeX).
+At a command prompt, run
 
 ```bash
-# Build both versions
-make
-
-# Build one version
 pdflatex cv_en.tex
-pdflatex cv_id.tex
-
-# Clean auxiliary files
-make clean
 ```
 
-## Customization
+Or using docker:
 
-1. Open `cv_en.tex` or `cv_id.tex`
-2. Replace the mockup data (name, contact, experience, etc.) with your own
-3. Add or remove sections by copying/removing the relevant `\section{}` blocks
-4. Adjust colors by changing the hex values in `\definecolor` at the top
-5. Adjust margins via `\usepackage[margin=1.8cm]{geometry}`
+```bash
+docker run --rm --user $(id -u):$(id -g) -i -w "/doc" -v "$PWD":/doc texlive/texlive:latest pdflatex cv_en.tex
+```
 
-### Key Commands
+In either case, this should result in the creation of `cv_en.pdf`
 
-| Command | Purpose |
-|---------|---------|
-| `\cvname{Name}` | Your full name |
-| `\cvtitle{Title}` | Job title / tagline |
-| `\experienceitem{Company}{Role}{Location}{Dates}` | Work experience entry |
-| `\educationitem{School}{Degree}{Year}` | Education entry |
-| `\projectitem{Name}{Type}{Link}{Year}` | Project entry |
-| `\orgitem{Name}{Role}` | Organization entry |
-| `\softitem{Category}{Tools}` | Skills category |
-| `\contactline{Info}` | Contact info line |
+#### Editing Your CV
 
-## Credits
+Open `cv_en.tex` (English) or `cv_id.tex` (Indonesian) and update the following:
 
-CV class file based on [Awesome-CV](https://github.com/posquit0/Awesome-CV) by posquit0 (kept as reference).
+1. **Name and title** — find `\cvname{...}` and `\cvtitle{...}` near the top of the document
+2. **Contact info** — edit the `\contactline{...}` entries (location, phone, email, website, GitHub)
+3. **Professional summary** — replace the paragraph text below `\cvtitle`
+4. **Experience** — edit or copy `\experienceitem{Company}{Role}{Location}{Dates}` blocks and their `\begin{cvitems}` bullet lists
+5. **Education** — edit `\educationitem{School}{Degree}{Year}` entries
+6. **Projects** — edit `\projectitem{Name}{Type}{Link}{Year}` entries
+7. **Organization** — edit `\orgitem{Name}{Role}` entries
+8. **Skills** — edit `\softitem{Category}{Tools}` entries
+
+Recompile after each change. On Overleaf, set the compiler to **pdfLaTeX** (`Menu` → `Compiler` → `pdfLaTeX`) and click **Recompile**.
+
+> The template uses the [Inter](https://rsms.me/inter/) font when available and falls back to Helvetica automatically, so it stays compatible across environments.
+
+
+## Credit
+
+[**LaTeX**](https://www.latex-project.org) is a fantastic typesetting program that a lot of people use these days, especially the math and computer science people in academia.
+
+[**Inter**](https://rsms.me/inter/) is a typeface carefully crafted and designed for computer screens, created by Rasmus Andersson. It features tall x-height to aid in readability of mixed-case and lower-case text.
+
+[**Awesome-CV**](https://github.com/posquit0/Awesome-CV) is a LaTeX template for CV/Résumé by posquit0. The reference class file (`cv_template.cls`) in this repository is based on Awesome-CV.

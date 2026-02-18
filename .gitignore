@@ -14,6 +14,16 @@
 *.nav
 *.snm
 *.vrb
+*.bak
+*.run.xml
+*.bcf
+*.idx
+*.ilg
+*.ind
+*.ist
+*.glg
+*.glo
+*.gls
 
 ## Intermediate documents:
 *.dvi
@@ -23,8 +33,19 @@
 ## Vim & Emacs temp files:
 .*sw[op]
 *~
+*.bak
+\#*\#
+
+### Windows ###
+Thumbs.db
+ehthumbs.db
+Desktop.ini
 
 ### Mac OS X ###
-## Mac OS X metadata files:
 *.DS_Store
 
+### Misc ###
+*.backup
+*.tmp
+*.bak[0-9]
+nul
