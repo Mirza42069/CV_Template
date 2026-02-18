@@ -8,7 +8,7 @@
 
 <div align="center">
   <a href="https://github.com/Mirza42069/CV_Template/actions/workflows/compile-pdfs.yml">
-    <img alt="Compile PDFs" src="https://github.com/Mirza42069/CV_Template/actions/workflows/compile-pdfs.yml/badge.svg?branch=main" />
+    <img alt="Compile PDFs" src="https://github.com/Mirza42069/CV_Template/workflows/Compile%20PDFs/badge.svg" />
   </a>
   <a href="examples/cv_en.pdf">
     <img alt="English CV" src="https://img.shields.io/badge/english-pdf-green.svg" />
@@ -22,9 +22,9 @@
 
 ## Quick Start
 
-1. Download this project as a ZIP file (or use the [Overleaf ZIP](CV_Template_Overleaf.zip))
+1. Download [CV_Template_Overleaf.zip](CV_Template_Overleaf.zip)
 2. Go to [Overleaf.com](https://www.overleaf.com) and select `New Project` > `Upload Project`
-3. Upload the ZIP file
+3. Upload `CV_Template_Overleaf.zip`
 4. Set the compiler to **pdfLaTeX** (`Menu` > `Compiler` > `pdfLaTeX`) and click **Recompile**
 
 
