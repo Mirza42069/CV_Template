@@ -17,6 +17,14 @@
 
 <br />
 
+## Quick Start
+
+1. Download this project as a ZIP file
+2. Go to [Overleaf.com](https://www.overleaf.com) and select `New Project` > `Upload Project`
+3. Upload the ZIP file
+4. Set the compiler to **pdfLaTeX** (`Menu` → `Compiler` → `pdfLaTeX`) and click **Recompile**
+
+
 ## Preview
 
 #### English
@@ -34,14 +42,6 @@ You can see [PDF](cv_id.pdf)
 | Page. 1 |
 |:---:|
 | [![Indonesian CV](cv_id.png)](cv_id.pdf) |
-
-
-## Quick Start
-
-* [**Edit English CV on OverLeaf.com**](https://www.overleaf.com/docs?snip_uri=https://github.com/YOUR_USERNAME/CV_Template/archive/refs/heads/main.zip)
-* [**Edit Indonesian CV on OverLeaf.com**](https://www.overleaf.com/docs?snip_uri=https://github.com/YOUR_USERNAME/CV_Template/archive/refs/heads/main.zip)
-
-**_Note:_ Replace `YOUR_USERNAME` in the links above with your GitHub username after pushing this repo. Alternatively, download the ZIP and upload it to Overleaf manually (`New Project` > `Upload Project`).**
 
 
 ## How to Use
