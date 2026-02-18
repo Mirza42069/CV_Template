@@ -7,6 +7,9 @@
 </p>
 
 <div align="center">
+  <a href="https://github.com/Mirza42069/CV_Template/actions/workflows/compile-pdfs.yml">
+    <img alt="Compile PDFs" src="https://github.com/Mirza42069/CV_Template/actions/workflows/compile-pdfs.yml/badge.svg?branch=main" />
+  </a>
   <a href="examples/cv_en.pdf">
     <img alt="English CV" src="https://img.shields.io/badge/english-pdf-green.svg" />
   </a>
@@ -70,16 +73,23 @@ If you don't want to install the dependencies on your system, this can also be o
 At a command prompt, run
 
 ```bash
+cd examples
 pdflatex cv_en.tex
 ```
 
 Or using docker:
 
 ```bash
-docker run --rm --user $(id -u):$(id -g) -i -w "/doc" -v "$PWD":/doc texlive/texlive:latest pdflatex cv_en.tex
+docker run --rm --user $(id -u):$(id -g) -i -w "/doc" -v "$PWD/examples":/doc texlive/texlive:latest pdflatex cv_en.tex
 ```
 
-In either case, this should result in the creation of `cv_en.pdf`
+Or using the Makefile from the project root:
+
+```bash
+make
+```
+
+In either case, this should result in the creation of `examples/cv_en.pdf`
 
 
 ## Editing Your CV
@@ -116,6 +126,7 @@ examples/
   cv_en.png             Preview screenshot (English)
   cv_id.png             Preview screenshot (Indonesian)
 cv_template.cls         Reference class file (not used by templates)
+.github/workflows/compile-pdfs.yml   GitHub Actions CI for PDF compilation
 CV_Template_Overleaf.zip    Ready-to-upload ZIP for Overleaf
 Makefile                Build script (make all)
 ```

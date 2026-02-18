@@ -1,0 +1,37 @@
+name: Compile PDFs
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-pdfs:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile English CV
+        uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: examples
+          root_file: cv_en.tex
+
+      - name: Compile Indonesian CV
+        uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: examples
+          root_file: cv_id.tex
+
+      - name: Upload compiled PDFs
+        uses: actions/upload-artifact@v4
+        with:
+          name: cv-pdfs
+          path: |
+            examples/cv_en.pdf
+            examples/cv_id.pdf
